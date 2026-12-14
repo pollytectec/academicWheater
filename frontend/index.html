@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulte as condições climáticas de qualquer cidade com o Academic Weather.">
+  <title>Academic Weather | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Academic Weather início">
+        <span class="brand-icon">☀</span><span>academic<span class="brand-light">weather</span></span>
+      </a>
+      <span class="live-pill"><i></i> DADOS EM TEMPO REAL</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">SEU CLIMA, EM UM SÓ LUGAR</p>
+      <h1>O mundo lá fora.<br><span>Do seu jeito.</span></h1>
+      <p class="intro-copy">Descubra as condições climáticas da cidade que importa para você.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Pesquisar cidade">
+      <label for="city-input">ENCONTRE UMA CIDADE</label>
+      <div class="search-row">
+        <div class="input-wrap"><span class="search-icon">⌕</span><input id="city-input" type="text" placeholder="Ex.: Recife, São Paulo, Lisboa..." autocomplete="off"></div>
+        <button id="search-button" type="button">Pesquisar <span>→</span></button>
+      </div>
+      <div id="search-status" class="status" role="status" aria-live="polite">Digite o nome de uma cidade para começar.</div>
+      <div id="city-results" class="city-results" hidden></div>
+    </section>
+
+    <section id="weather-section" class="weather-section" hidden>
+      <div class="weather-heading">
+        <div><p class="eyebrow">VISÃO GERAL</p><h2 id="location-name">—</h2><p id="location-country" class="muted">—</p></div>
+        <div class="weather-symbol" id="weather-symbol">☀️</div>
+      </div>
+      <div class="main-weather">
+        <div><span class="temperature" id="temperature">--°</span><span class="weather-condition" id="condition">—</span></div>
+        <div class="feels">Sensação térmica <strong id="feels-like">--°C</strong></div>
+      </div>
+      <div class="metrics">
+        <article class="metric-card"><span class="metric-icon">💧</span><span class="metric-label">UMIDADE</span><strong id="humidity">--%</strong><small>Umidade relativa do ar</small></article>
+        <article class="metric-card"><span class="metric-icon">🌬️</span><span class="metric-label">VENTO</span><strong id="wind">-- km/h</strong><small>Velocidade do vento</small></article>
+        <article class="metric-card"><span class="metric-icon">🕒</span><span class="metric-label">ATUALIZADO</span><strong id="updated-at">--:--</strong><small id="updated-date">Horário local</small></article>
+      </div>
+      <p class="source-note">Informações meteorológicas fornecidas pela Open-Meteo.</p>
+    </section>
+
+    <footer><span>ACADEMIC WEATHER</span><span>Projeto acadêmico · Open-Meteo API</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
